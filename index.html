@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Transient Analysis - Premium Engineering Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span>DC Transients</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#intro" class="nav-link">Intro</a>
+                <a href="#energy" class="nav-link">Energy</a>
+                <a href="#rl" class="nav-link">RL Circuit</a>
+                <a href="#rc" class="nav-link">RC Circuit</a>
+                <a href="#formulas" class="nav-link">Formulas</a>
+                <a href="#examples" class="nav-link">Examples</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Table of Contents</h3>
+            <button class="close-sidebar" id="closeSidebar">✕</button>
+        </div>
+        <ul class="toc-list">
+            <li><a href="#intro">1. Introduction to DC Transients</a></li>
+            <li><a href="#energy">2. Energy Storage Elements</a></li>
+            <li><a href="#rl">3. RL Circuit Analysis</a></li>
+            <li><a href="#time-constant">4. Time Constant Concept</a></li>
+            <li><a href="#rl-growth">5. Growth of Current in RL</a></li>
+            <li><a href="#rc-discharge">6. RC Circuit Discharging</a></li>
+            <li><a href="#rc-charging">7. Charging of Capacitor</a></li>
+            <li><a href="#universal">8. Universal Transient Equation</a></li>
+            <li><a href="#examples">9. Solved Numerical Examples</a></li>
+            <li><a href="#comparison">10. RL vs RC Comparison</a></li>
+            <li><a href="#exam-tips">11. Exam Tips & Viva</a></li>
+            <li><a href="#formulas">12. Formula Sheet</a></li>
+            <li><a href="#revision">13. Quick Revision</a></li>
+        </ul>
+    </aside>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">DC Transient Analysis</h1>
+            <p class="hero-subtitle">Master the Fundamentals of Circuit Transients</p>
+            <p class="hero-description">A comprehensive guide to understanding transient responses in RL and RC circuits with detailed derivations, interactive formulas, and solved examples.</p>
+            <button class="cta-button" onclick="document.getElementById('intro').scrollIntoView({behavior: 'smooth'})">Start Learning</button>
+        </div>
+        <div class="hero-visual">
+            <svg class="hero-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <circle cx="200" cy="150" r="80" fill="url(#grad1)" opacity="0.3"/>
+                <circle cx="200" cy="150" r="60" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.6"/>
+                <circle cx="200" cy="150" r="40" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.8"/>
+                <path d="M 150 150 Q 200 100 250 150" fill="none" stroke="url(#grad1)" stroke-width="3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Section 1: Introduction -->
+        <section id="intro" class="content-section">
+            <div class="section-header">
+                <h2>Introduction to DC Transients</h2>
+                <p class="section-subtitle">Understanding Transient Response and Steady State</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="card glass-card">
+                    <h3>What is a Transient Response?</h3>
+                    <p>A <strong>transient response</strong> is the temporary behavior of a circuit immediately after a sudden change (like switching on/off, changing voltage, etc.). It represents the circuit's adjustment period before reaching a stable condition.</p>
+                    <div class="highlight-box">
+                        <strong>Key Insight:</strong> Transients occur because energy storage elements (inductors and capacitors) cannot change their energy state instantaneously.
+                    </div>
+                </div>
+
+                <div class="card glass-card">
+                    <h3>Steady State Condition</h3>
+                    <p>The <strong>steady state</strong> is the final condition where all circuit parameters (voltage, current) become constant and no longer change with time. This occurs after all transients have died out.</p>
+                    <div class="highlight-box">
+                        <strong>Rule of Thumb:</strong> Steady state is typically reached after approximately 5 time constants (5τ).
+                    </div>
+                </div>
+
+                <div class="card glass-card">
+                    <h3>Why Transients Occur?</h3>
+                    <p>Transients occur because:</p>
+                    <ul class="concept-list">
+                        <li><strong>Inductors</strong> resist changes in current: $v_L = L\frac{di}{dt}$</li>
+                        <li><strong>Capacitors</strong> resist changes in voltage: $i_C = C\frac{dv}{dt}$</li>
+                        <li>These elements cannot instantaneously change their energy state</li>
+                    </ul>
+                </div>
+
+                <div class="card glass-card">
+                    <h3>Real-Life Intuition</h3>
+                    <p>Think of a car accelerating from 0 to 60 mph. The car doesn't reach 60 mph instantly—it takes time to accelerate. The acceleration period is the "transient," and when the car maintains 60 mph, it's in "steady state."</p>
+                    <p>Similarly, when you switch on a light, the current doesn't jump to its final value instantly. It rises gradually (transient) until it reaches its constant value (steady state).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Energy Storage Elements -->
+        <section id="energy" class="content-section">
+            <div class="section-header">
+                <h2>Energy Storage Elements</h2>
+                <p class="section-subtitle">Inductors and Capacitors</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="card glass-card">
+                    <h3>⚡ Inductors</h3>
+                    <p>An inductor is a passive element that stores energy in a <strong>magnetic field</strong>.</p>
+                    
+                    <div class="formula-box">
+                        <p class="formula-label">Voltage-Current Relationship:</p>
+                        <p class="formula">$v_L = L\frac{di}{dt}$</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <p class="formula-label">Energy Stored:</p>
+                        <p class="formula">$W_L = \frac{1}{2}LI^2$ (Joules)</p>
+                    </div>
+
+                    <p><strong>Physical Meaning:</strong> The voltage across an inductor is proportional to the rate of change of current. A larger inductance L means the inductor opposes current changes more strongly.</p>
+                </div>
+
+                <div class="card glass-card">
+                    <h3>🔋 Capacitors</h3>
+                    <p>A capacitor is a passive element that stores energy in an <strong>electric field</strong>.</p>
+                    
+                    <div class="formula-box">
+                        <p class="formula-label">Current-Voltage Relationship:</p>
+                        <p class="formula">$i_C = C\frac{dv}{dt}$</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <p class="formula-label">Energy Stored:</p>
+                        <p class="formula">$W_C = \frac{1}{2}CV^2$ (Joules)</p>
+                    </div>
+
+                    <p><strong>Physical Meaning:</strong> The current through a capacitor is proportional to the rate of change of voltage. A larger capacitance C means the capacitor can store more charge at a given voltage.</p>
+                </div>
+            </div>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Inductor</th>
+                            <th>Capacitor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Energy Storage</td>
+                            <td>Magnetic Field</td>
+                            <td>Electric Field</td>
+                        </tr>
+                        <tr>
+                            <td>Cannot Change Instantaneously</td>
+                            <td>Current (i)</td>
+                            <td>Voltage (v)</td>
+                        </tr>
+                        <tr>
+                            <td>At t=0 (Switching)</td>
+                            <td>Acts as Open Circuit</td>
+                            <td>Acts as Short Circuit</td>
+                        </tr>
+                        <tr>
+                            <td>At Steady State</td>
+                            <td>Acts as Short Circuit</td>
+                            <td>Acts as Open Circuit</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 3: RL Circuit Analysis -->
+        <section id="rl" class="content-section">
+            <div class="section-header">
+                <h2>RL Circuit Analysis</h2>
+                <p class="section-subtitle">Understanding RL Transient Behavior and Decay</p>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>RL Circuit Decay (Source-Free)</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p>Consider an RL circuit where the switch is opened, and the inductor discharges through the resistor.</p>
+
+                    <div class="derivation-box">
+                        <h4>Step-by-Step Derivation:</h4>
+                        <p><strong>Step 1: Apply KVL</strong></p>
+                        <p>Around the loop: $Ri + L\frac{di}{dt} = 0$</p>
+
+                        <p><strong>Step 2: Rearrange</strong></p>
+                        <p>$L\frac{di}{dt} = -Ri$</p>
+                        <p>$\frac{di}{i} = -\frac{R}{L}dt$</p>
+
+                        <p><strong>Step 3: Integrate</strong></p>
+                        <p>$\int_{I_0}^{i} \frac{di}{i} = -\int_{0}^{t} \frac{R}{L}dt$</p>
+                        <p>$\ln(i) - \ln(I_0) = -\frac{R}{L}t$</p>
+                        <p>$\ln\left(\frac{i}{I_0}\right) = -\frac{R}{L}t$</p>
+
+                        <p><strong>Step 4: Solve for i(t)</strong></p>
+                        <p>$i(t) = I_0 e^{-Rt/L}$</p>
+                    </div>
+
+                    <div class="formula-box highlight-formula">
+                        <p class="formula-label">RL Decay Equation:</p>
+                        <p class="formula">$i(t) = I_0 e^{-Rt/L} = I_0 e^{-t/\tau}$</p>
+                        <p class="formula-note">where $\tau = L/R$ is the time constant</p>
+                    </div>
+
+                    <p><strong>Physical Interpretation:</strong> The current decays exponentially from its initial value $I_0$ to zero. The rate of decay depends on the ratio R/L.</p>
+                </div>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Current Continuity in Inductors</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p>A fundamental property of inductors is that <strong>current cannot change instantaneously</strong>.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Current Continuity Condition:</strong>
+                        <p>$i(0^-) = i(0^+)$</p>
+                        <p>The current just before switching equals the current just after switching.</p>
+                    </div>
+
+                    <p><strong>Why?</strong> If current tried to change instantaneously, the voltage across the inductor would be infinite (since $v = L\frac{di}{dt}$), which is physically impossible.</p>
+
+                    <p><strong>Practical Implication:</strong> When analyzing RL circuits, always use the initial current value from the previous steady state as the starting condition for the transient analysis.</p>
+                </div>
+            </div>
+
+            <div class="graph-section">
+                <h4>Exponential Decay Graph</h4>
+                <svg class="graph-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid -->
+                    <line x1="50" y1="250" x2="450" y2="250" stroke="#444" stroke-width="2"/>
+                    <line x1="50" y1="50" x2="50" y2="250" stroke="#444" stroke-width="2"/>
+                    
+                    <!-- Axis labels -->
+                    <text x="460" y="270" font-size="14" fill="#aaa">t</text>
+                    <text x="20" y="60" font-size="14" fill="#aaa">i(t)</text>
+                    
+                    <!-- Grid lines -->
+                    <line x1="50" y1="100" x2="450" y2="100" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="150" x2="450" y2="150" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="200" x2="450" y2="200" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Exponential decay curve -->
+                    <path d="M 50 50 Q 150 80 250 150 T 450 240" fill="none" stroke="#00d4ff" stroke-width="3"/>
+                    
+                    <!-- Time constant markers -->
+                    <line x1="150" y1="250" x2="150" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="140" y="270" font-size="12" fill="#0099ff">τ</text>
+                    
+                    <line x1="250" y1="250" x2="250" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="240" y="270" font-size="12" fill="#0099ff">2τ</text>
+                    
+                    <line x1="350" y1="250" x2="350" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="340" y="270" font-size="12" fill="#0099ff">3τ</text>
+                    
+                    <!-- Initial value line -->
+                    <line x1="50" y1="50" x2="450" y2="50" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="15" y="55" font-size="12" fill="#ff6b6b">I₀</text>
+                    
+                    <!-- 36.8% line -->
+                    <line x1="50" y1="118" x2="450" y2="118" stroke="#ffd93d" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="5" y="123" font-size="11" fill="#ffd93d">0.368I₀</text>
+                </svg>
+                <p class="graph-caption">Current decay in RL circuit: At t=τ, current drops to 36.8% of initial value</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Time Constant Concept -->
+        <section id="time-constant" class="content-section">
+            <div class="section-header">
+                <h2>Time Constant Concept</h2>
+                <p class="section-subtitle">Understanding τ and Its Physical Meaning</p>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Definition and Formula</h3>
+                <div class="formula-box highlight-formula">
+                    <p class="formula-label">Time Constant for RL Circuit:</p>
+                    <p class="formula">$\tau = \frac{L}{R}$ (seconds)</p>
+                </div>
+                <div class="formula-box highlight-formula">
+                    <p class="formula-label">Time Constant for RC Circuit:</p>
+                    <p class="formula">$\tau = RC$ (seconds)</p>
+                </div>
+                <p><strong>Units:</strong> Time constant has units of seconds. It represents a characteristic time scale for the circuit's response.</p>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Physical Meaning of τ</h3>
+                <p>The time constant τ is the time required for the response to decay to <strong>36.8%</strong> (or 1/e) of its initial value, or to rise to <strong>63.2%</strong> (or 1 - 1/e) of its final value.</p>
+                <div class="highlight-box">
+                    <strong>Key Insight:</strong> A larger time constant means the circuit responds more slowly to changes. A smaller time constant means the circuit responds quickly.
+                </div>
+            </div>
+
+            <div class="timeline-cards">
+                <h3>Response at Different Time Intervals</h3>
+                <div class="timeline-grid">
+                    <div class="timeline-card">
+                        <div class="timeline-time">t = 0</div>
+                        <div class="timeline-value">0% or 100%</div>
+                        <div class="timeline-desc">Initial state</div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">t = 1τ</div>
+                        <div class="timeline-value">63.2%</div>
+                        <div class="timeline-desc">Growth to 63.2% of final value</div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">t = 2τ</div>
+                        <div class="timeline-value">86.5%</div>
+                        <div class="timeline-desc">Growth to 86.5% of final value</div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">t = 3τ</div>
+                        <div class="timeline-value">95.0%</div>
+                        <div class="timeline-desc">Growth to 95% of final value</div>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">t = 5τ</div>
+                        <div class="timeline-value">99.3%</div>
+                        <div class="timeline-desc">Considered steady state</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Mathematical Intuition</h3>
+                <p>For an exponential response: $x(t) = x_f + (x_i - x_f)e^{-t/\tau}$</p>
+                <p>At t = τ:</p>
+                <p>$x(\tau) = x_f + (x_i - x_f)e^{-1} = x_f + (x_i - x_f) \times 0.368$</p>
+                <p>This shows that one time constant represents a natural scaling of the exponential decay.</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Growth of Current in RL Circuit -->
+        <section id="rl-growth" class="content-section">
+            <div class="section-header">
+                <h2>Growth of Current in Series RL Circuit</h2>
+                <p class="section-subtitle">Charging/Growth Phase Analysis</p>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>RL Circuit with DC Source</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p>When a DC voltage source is suddenly connected to an RL circuit, the current doesn't jump to its final value instantly. Instead, it grows exponentially.</p>
+
+                    <div class="derivation-box">
+                        <h4>Step-by-Step Derivation:</h4>
+                        <p><strong>Step 1: Apply KVL</strong></p>
+                        <p>$V = Ri + L\frac{di}{dt}$</p>
+
+                        <p><strong>Step 2: Rearrange</strong></p>
+                        <p>$L\frac{di}{dt} = V - Ri$</p>
+                        <p>$\frac{di}{V - Ri} = \frac{dt}{L}$</p>
+
+                        <p><strong>Step 3: Integrate</strong></p>
+                        <p>Let $I_0 = V/R$ (steady-state current)</p>
+                        <p>$\int_{0}^{i} \frac{di}{I_0 R - Ri} = \int_{0}^{t} \frac{dt}{L}$</p>
+
+                        <p><strong>Step 4: Solve for i(t)</strong></p>
+                        <p>$i(t) = I_0(1 - e^{-Rt/L}) = I_0(1 - e^{-t/\tau})$</p>
+                    </div>
+
+                    <div class="formula-box highlight-formula">
+                        <p class="formula-label">RL Growth Equation:</p>
+                        <p class="formula">$i(t) = I_0(1 - e^{-t/\tau})$</p>
+                        <p class="formula-note">where $I_0 = V/R$ and $\tau = L/R$</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Initial and Final Conditions</h3>
+                <div class="conditions-box">
+                    <div class="condition">
+                        <h4>At t = 0⁺ (Just After Switching)</h4>
+                        <p>$i(0^+) = 0$ A</p>
+                        <p><strong>Reason:</strong> Inductor opposes change, acts as open circuit</p>
+                    </div>
+                    <div class="condition">
+                        <h4>At t = ∞ (Steady State)</h4>
+                        <p>$i(\infty) = I_0 = V/R$ A</p>
+                        <p><strong>Reason:</strong> Inductor acts as short circuit, no voltage drop</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="graph-section">
+                <h4>Current Growth Graph</h4>
+                <svg class="graph-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid -->
+                    <line x1="50" y1="250" x2="450" y2="250" stroke="#444" stroke-width="2"/>
+                    <line x1="50" y1="50" x2="50" y2="250" stroke="#444" stroke-width="2"/>
+                    
+                    <!-- Axis labels -->
+                    <text x="460" y="270" font-size="14" fill="#aaa">t</text>
+                    <text x="20" y="60" font-size="14" fill="#aaa">i(t)</text>
+                    
+                    <!-- Grid lines -->
+                    <line x1="50" y1="100" x2="450" y2="100" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="150" x2="450" y2="150" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="200" x2="450" y2="200" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Steady state line -->
+                    <line x1="50" y1="80" x2="450" y2="80" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="3,3"/>
+                    <text x="15" y="85" font-size="12" fill="#ff6b6b">I₀</text>
+                    
+                    <!-- Exponential growth curve -->
+                    <path d="M 50 250 Q 150 200 250 120 T 450 85" fill="none" stroke="#00d4ff" stroke-width="3"/>
+                    
+                    <!-- Time constant markers -->
+                    <line x1="150" y1="250" x2="150" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="140" y="270" font-size="12" fill="#0099ff">τ</text>
+                    
+                    <line x1="250" y1="250" x2="250" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="240" y="270" font-size="12" fill="#0099ff">2τ</text>
+                    
+                    <!-- 63.2% line -->
+                    <line x1="50" y1="152" x2="450" y2="152" stroke="#ffd93d" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="5" y="157" font-size="11" fill="#ffd93d">0.632I₀</text>
+                </svg>
+                <p class="graph-caption">Current growth in RL circuit: At t=τ, current rises to 63.2% of final value</p>
+            </div>
+        </section>
+
+        <!-- Section 6: RC Circuit Discharging -->
+        <section id="rc-discharge" class="content-section">
+            <div class="section-header">
+                <h2>RC Circuit Discharging</h2>
+                <p class="section-subtitle">Capacitor Discharge Analysis</p>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Capacitor Discharge Process</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p>When a charged capacitor is connected to a resistor, it discharges exponentially through the resistor.</p>
+
+                    <div class="derivation-box">
+                        <h4>Step-by-Step Derivation:</h4>
+                        <p><strong>Step 1: Apply KVL</strong></p>
+                        <p>$v_C + v_R = 0$</p>
+                        <p>$v_C + Ri = 0$</p>
+
+                        <p><strong>Step 2: Express Current</strong></p>
+                        <p>$i = C\frac{dv_C}{dt}$</p>
+                        <p>$v_C + RC\frac{dv_C}{dt} = 0$</p>
+
+                        <p><strong>Step 3: Rearrange and Integrate</strong></p>
+                        <p>$\frac{dv_C}{v_C} = -\frac{dt}{RC}$</p>
+                        <p>$\ln(v_C) = -\frac{t}{RC} + K$</p>
+
+                        <p><strong>Step 4: Apply Initial Condition</strong></p>
+                        <p>At t=0, $v_C = V_0$</p>
+                        <p>$v_C(t) = V_0 e^{-t/RC}$</p>
+                    </div>
+
+                    <div class="formula-box highlight-formula">
+                        <p class="formula-label">RC Discharge Voltage:</p>
+                        <p class="formula">$v(t) = V_0 e^{-t/RC} = V_0 e^{-t/\tau}$</p>
+                        <p class="formula-note">where $\tau = RC$</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <p class="formula-label">Discharge Current:</p>
+                        <p class="formula">$i(t) = \frac{v(t)}{R} = \frac{V_0}{R} e^{-t/\tau}$</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Physical Interpretation</h3>
+                <p><strong>Current Direction:</strong> During discharge, current flows from the positive plate of the capacitor through the resistor to the negative plate, opposite to the charging direction.</p>
+                <p><strong>Exponential Decay:</strong> The voltage decays exponentially because as the capacitor discharges, the voltage across it decreases, which reduces the current, which further slows the discharge rate.</p>
+            </div>
+
+            <div class="graph-section">
+                <h4>Capacitor Discharge Graphs</h4>
+                <svg class="graph-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid -->
+                    <line x1="50" y1="250" x2="450" y2="250" stroke="#444" stroke-width="2"/>
+                    <line x1="50" y1="50" x2="50" y2="250" stroke="#444" stroke-width="2"/>
+                    
+                    <!-- Axis labels -->
+                    <text x="460" y="270" font-size="14" fill="#aaa">t</text>
+                    <text x="20" y="60" font-size="14" fill="#aaa">v(t)</text>
+                    
+                    <!-- Grid lines -->
+                    <line x1="50" y1="100" x2="450" y2="100" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="150" x2="450" y2="150" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="200" x2="450" y2="200" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Initial voltage line -->
+                    <line x1="50" y1="50" x2="450" y2="50" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="15" y="55" font-size="12" fill="#ff6b6b">V₀</text>
+                    
+                    <!-- Exponential decay curve -->
+                    <path d="M 50 50 Q 150 100 250 160 T 450 230" fill="none" stroke="#00d4ff" stroke-width="3"/>
+                    
+                    <!-- Time constant markers -->
+                    <line x1="150" y1="250" x2="150" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="140" y="270" font-size="12" fill="#0099ff">τ</text>
+                    
+                    <line x1="250" y1="250" x2="250" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="240" y="270" font-size="12" fill="#0099ff">2τ</text>
+                    
+                    <!-- 36.8% line -->
+                    <line x1="50" y1="118" x2="450" y2="118" stroke="#ffd93d" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="5" y="123" font-size="11" fill="#ffd93d">0.368V₀</text>
+                </svg>
+                <p class="graph-caption">Voltage decay during capacitor discharge: At t=τ, voltage drops to 36.8% of initial value</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Charging of Capacitor -->
+        <section id="rc-charging" class="content-section">
+            <div class="section-header">
+                <h2>Charging of Capacitor</h2>
+                <p class="section-subtitle">Capacitor Charging Process and Analysis</p>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Why Capacitor Voltage Cannot Change Instantly</h3>
+                <p>The voltage across a capacitor cannot change instantaneously because:</p>
+                <div class="formula-box">
+                    <p>$i = C\frac{dv}{dt}$</p>
+                </div>
+                <p>If voltage changed instantaneously (dv/dt = ∞), the current would be infinite, which is physically impossible. Therefore, the voltage must change gradually.</p>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Charging Process Derivation</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p>When a DC voltage source is connected to an RC circuit, the capacitor charges exponentially.</p>
+
+                    <div class="derivation-box">
+                        <h4>Step-by-Step Derivation:</h4>
+                        <p><strong>Step 1: Apply KVL</strong></p>
+                        <p>$V = v_R + v_C = Ri + v_C$</p>
+
+                        <p><strong>Step 2: Express Current</strong></p>
+                        <p>$i = C\frac{dv_C}{dt}$</p>
+                        <p>$V = RC\frac{dv_C}{dt} + v_C$</p>
+
+                        <p><strong>Step 3: Rearrange</strong></p>
+                        <p>$RC\frac{dv_C}{dt} = V - v_C$</p>
+                        <p>$\frac{dv_C}{V - v_C} = \frac{dt}{RC}$</p>
+
+                        <p><strong>Step 4: Integrate</strong></p>
+                        <p>$-\ln(V - v_C) = \frac{t}{RC} + K$</p>
+
+                        <p><strong>Step 5: Apply Initial Condition</strong></p>
+                        <p>At t=0, $v_C = 0$</p>
+                        <p>$v_C(t) = V(1 - e^{-t/RC})$</p>
+                    </div>
+
+                    <div class="formula-box highlight-formula">
+                        <p class="formula-label">RC Charging Voltage:</p>
+                        <p class="formula">$v(t) = V(1 - e^{-t/\tau})$</p>
+                        <p class="formula-note">where $\tau = RC$</p>
+                    </div>
+
+                    <div class="formula-box">
+                        <p class="formula-label">Charging Current:</p>
+                        <p class="formula">$i(t) = \frac{V}{R} e^{-t/\tau} = I_0 e^{-t/\tau}$</p>
+                        <p class="formula-note">where $I_0 = V/R$ is the initial current</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Initial and Final Conditions</h3>
+                <div class="conditions-box">
+                    <div class="condition">
+                        <h4>At t = 0⁺ (Just After Switching)</h4>
+                        <p>$v(0^+) = 0$ V</p>
+                        <p>$i(0^+) = V/R$ A</p>
+                        <p><strong>Reason:</strong> Capacitor acts as short circuit (no voltage yet)</p>
+                    </div>
+                    <div class="condition">
+                        <h4>At t = ∞ (Steady State)</h4>
+                        <p>$v(\infty) = V$ V</p>
+                        <p>$i(\infty) = 0$ A</p>
+                        <p><strong>Reason:</strong> Capacitor acts as open circuit (fully charged)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="graph-section">
+                <h4>Capacitor Charging Graphs</h4>
+                <svg class="graph-svg" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid -->
+                    <line x1="50" y1="250" x2="450" y2="250" stroke="#444" stroke-width="2"/>
+                    <line x1="50" y1="50" x2="50" y2="250" stroke="#444" stroke-width="2"/>
+                    
+                    <!-- Axis labels -->
+                    <text x="460" y="270" font-size="14" fill="#aaa">t</text>
+                    <text x="20" y="60" font-size="14" fill="#aaa">v(t) / i(t)</text>
+                    
+                    <!-- Grid lines -->
+                    <line x1="50" y1="100" x2="450" y2="100" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="150" x2="450" y2="150" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="50" y1="200" x2="450" y2="200" stroke="#333" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Final voltage line -->
+                    <line x1="50" y1="80" x2="450" y2="80" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="3,3"/>
+                    <text x="15" y="85" font-size="12" fill="#ff6b6b">V</text>
+                    
+                    <!-- Voltage growth curve -->
+                    <path d="M 50 250 Q 150 200 250 120 T 450 85" fill="none" stroke="#00d4ff" stroke-width="3"/>
+                    
+                    <!-- Current decay curve -->
+                    <path d="M 50 50 Q 150 100 250 160 T 450 230" fill="none" stroke="#6bcf7f" stroke-width="3"/>
+                    
+                    <!-- Time constant markers -->
+                    <line x1="150" y1="250" x2="150" y2="245" stroke="#0099ff" stroke-width="2"/>
+                    <text x="140" y="270" font-size="12" fill="#0099ff">τ</text>
+                    
+                    <!-- 63.2% line -->
+                    <line x1="50" y1="152" x2="450" y2="152" stroke="#ffd93d" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+                    <text x="5" y="157" font-size="11" fill="#ffd93d">0.632V</text>
+                </svg>
+                <p class="graph-caption">Voltage growth and current decay during capacitor charging</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Universal Transient Equation -->
+        <section id="universal" class="content-section">
+            <div class="section-header">
+                <h2>Universal Transient Equation</h2>
+                <p class="section-subtitle">General Solution for First-Order Circuits</p>
+            </div>
+
+            <div class="card glass-card highlight-formula">
+                <h3>The Universal Equation</h3>
+                <div class="formula-box">
+                    <p class="formula-label">For any first-order RL or RC circuit:</p>
+                    <p class="formula">$x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$</p>
+                </div>
+                <p><strong>Where:</strong></p>
+                <ul class="concept-list">
+                    <li>$x(t)$ = Response variable (voltage or current) at time t</li>
+                    <li>$x(\infty)$ = Final/steady-state value</li>
+                    <li>$x(0^+)$ = Initial value just after switching</li>
+                    <li>$\tau$ = Time constant (L/R for RL, RC for RC)</li>
+                </ul>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Where This Equation Is Used</h3>
+                <p>This universal equation applies to:</p>
+                <ul class="concept-list">
+                    <li>RL circuits: for current analysis</li>
+                    <li>RC circuits: for voltage analysis</li>
+                    <li>Any voltage or current in the circuit (not just the energy storage element)</li>
+                    <li>Both charging and discharging processes</li>
+                </ul>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Example Application</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>Problem:</strong> In an RL circuit with V=100V, R=10Ω, L=2H, find the current at t=0.5s.</p>
+
+                    <div class="solution-box">
+                        <p><strong>Solution:</strong></p>
+                        <p>Step 1: Find initial and final values</p>
+                        <p>$i(0^+) = 0$ A (inductor opposes change)</p>
+                        <p>$i(\infty) = V/R = 100/10 = 10$ A</p>
+
+                        <p>Step 2: Calculate time constant</p>
+                        <p>$\tau = L/R = 2/10 = 0.2$ s</p>
+
+                        <p>Step 3: Apply universal equation</p>
+                        <p>$i(t) = 10 + (0 - 10)e^{-t/0.2}$</p>
+                        <p>$i(t) = 10(1 - e^{-t/0.2})$</p>
+
+                        <p>Step 4: Substitute t=0.5s</p>
+                        <p>$i(0.5) = 10(1 - e^{-0.5/0.2}) = 10(1 - e^{-2.5})$</p>
+                        <p>$i(0.5) = 10(1 - 0.0821) = 9.179$ A</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Solved Numerical Examples -->
+        <section id="examples" class="content-section">
+            <div class="section-header">
+                <h2>Solved Numerical Examples</h2>
+                <p class="section-subtitle">Complete Step-by-Step Solutions</p>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Example 1: RL Circuit Growth</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>Problem:</strong> A coil with inductance L=14H and resistance R=10Ω is connected to a DC voltage source of 140V through a switch.</p>
+                    <p>(a) Calculate the current at t=0.4s after the switch is closed.</p>
+                    <p>(b) Once the current reaches its final steady-state value, how much time would it take for the current to drop to 8A after the switch is opened?</p>
+
+                    <div class="solution-box">
+                        <p><strong>Solution:</strong></p>
+                        <p><strong>Part (a): Growth Phase</strong></p>
+                        <p>Time constant: $\tau = L/R = 14/10 = 1.4$ s</p>
+                        <p>Steady-state current: $I_0 = V/R = 140/10 = 14$ A</p>
+                        <p>Using growth equation: $i(t) = I_0(1 - e^{-t/\tau})$</p>
+                        <p>$i(0.4) = 14(1 - e^{-0.4/1.4})$</p>
+                        <p>$i(0.4) = 14(1 - e^{-0.286})$</p>
+                        <p>$i(0.4) = 14(1 - 0.751) = 14 \times 0.249 = 3.479$ A</p>
+
+                        <p><strong>Part (b): Decay Phase</strong></p>
+                        <p>Initial current: $I_0 = 14$ A</p>
+                        <p>Final current: $i = 8$ A</p>
+                        <p>Using decay equation: $i(t) = I_0 e^{-t/\tau}$</p>
+                        <p>$8 = 14 e^{-t/1.4}$</p>
+                        <p>$e^{-t/1.4} = 8/14 = 0.5714$</p>
+                        <p>$-t/1.4 = \ln(0.5714) = -0.5596$</p>
+                        <p>$t = 0.5596 \times 1.4 = 0.7834$ s</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card glass-card expandable-card">
+                <div class="card-header" onclick="toggleExpand(this)">
+                    <h3>Example 2: RC Circuit Charging</h3>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>Problem:</strong> A single-pole double-throw switch has been in position b for a long time, so the 5-μF capacitor is fully discharged. At t=0, the switch is thrown to position a. The circuit has: V=3V, R₁=1.5kΩ, R₂=100Ω, C=5μF.</p>
+                    <p>(a) Find v(0⁺)</p>
+                    <p>(b) Find i(0⁺)</p>
+                    <p>(c) Find the time constant τ</p>
+                    <p>(d) Find v and i at t=15ms</p>
+
+                    <div class="solution-box">
+                        <p><strong>Solution:</strong></p>
+                        <p><strong>Part (a): v(0⁺)</strong></p>
+                        <p>Since the capacitor cannot change voltage instantaneously:</p>
+                        <p>$v(0^+) = 0$ V</p>
+
+                        <p><strong>Part (b): i(0⁺)</strong></p>
+                        <p>At t=0⁺, the capacitor acts as a short circuit.</p>
+                        <p>$i(0^+) = V/R_1 = 3/1500 = 2$ mA</p>
+
+                        <p><strong>Part (c): Time Constant</strong></p>
+                        <p>$\tau = R_1 C = 1500 \times 5 \times 10^{-6} = 7.5$ ms</p>
+
+                        <p><strong>Part (d): At t=15ms (which is 2τ)</strong></p>
+                        <p>Final voltage: $v(\infty) = V = 3$ V</p>
+                        <p>$v(15ms) = 3(1 - e^{-15/7.5}) = 3(1 - e^{-2})$</p>
+                        <p>$v(15ms) = 3(1 - 0.1353) = 3 \times 0.8647 = 2.594$ V</p>
+
+                        <p>$i(15ms) = \frac{V}{R_1} e^{-15/7.5} = 2 e^{-2}$</p>
+                        <p>$i(15ms) = 2 \times 0.1353 = 0.2706$ mA</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: RL vs RC Comparison -->
+        <section id="comparison" class="content-section">
+            <div class="section-header">
+                <h2>RL vs RC Comparison</h2>
+                <p class="section-subtitle">Detailed Comparison and Practical Applications</p>
+            </div>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>RL Circuit</th>
+                            <th>RC Circuit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Energy Storage</strong></td>
+                            <td>Magnetic field</td>
+                            <td>Electric field</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cannot Change Instantly</strong></td>
+                            <td>Current (i)</td>
+                            <td>Voltage (v)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Time Constant</strong></td>
+                            <td>τ = L/R</td>
+                            <td>τ = RC</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Decay Equation</strong></td>
+                            <td>$i(t) = I_0 e^{-t/\tau}$</td>
+                            <td>$v(t) = V_0 e^{-t/\tau}$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Growth Equation</strong></td>
+                            <td>$i(t) = I_0(1-e^{-t/\tau})$</td>
+                            <td>$v(t) = V(1-e^{-t/\tau})$</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At DC (Steady State)</strong></td>
+                            <td>Short circuit</td>
+                            <td>Open circuit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>At Switching (t=0⁺)</strong></td>
+                            <td>Open circuit</td>
+                            <td>Short circuit</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Why RC is Preferred Over RL</h3>
+                <p>Although both give similar exponential responses, RC circuits are generally preferred in modern electronics:</p>
+                <ul class="concept-list">
+                    <li><strong>Inductors are not ideal:</strong> Real inductors have significant resistance and parasitic capacitance</li>
+                    <li><strong>Bulky and heavy:</strong> Inductors are relatively large components, especially for low frequencies</li>
+                    <li><strong>Difficult to fabricate:</strong> Inductors are hard to integrate into integrated circuits using standard IC techniques</li>
+                    <li><strong>Expensive:</strong> Quality inductors are costly compared to resistors and capacitors</li>
+                    <li><strong>Magnetic interference:</strong> The magnetic field from inductors can induce unwanted voltages in nearby components</li>
+                </ul>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Practical Applications</h3>
+                <div class="conditions-box">
+                    <div class="condition">
+                        <h4>RL Circuits</h4>
+                        <p>Power supply filters, motor starting circuits, switching regulators, electromagnetic relays</p>
+                    </div>
+                    <div class="condition">
+                        <h4>RC Circuits</h4>
+                        <p>Timing circuits, filters, coupling/decoupling, integrators, differentiators, oscillators</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Exam Tips & Viva -->
+        <section id="exam-tips" class="content-section">
+            <div class="section-header">
+                <h2>Important Exam Notes & Viva Questions</h2>
+                <p class="section-subtitle">Frequently Asked Concepts and Common Mistakes</p>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Key Concepts to Remember</h3>
+                <ul class="concept-list">
+                    <li><strong>Inductor at DC:</strong> Acts as a short circuit (no voltage drop)</li>
+                    <li><strong>Capacitor at DC:</strong> Acts as an open circuit (no current flows)</li>
+                    <li><strong>Inductor at t=0⁺:</strong> Acts as an open circuit (opposes current change)</li>
+                    <li><strong>Capacitor at t=0⁺:</strong> Acts as a short circuit (no voltage yet)</li>
+                    <li><strong>5τ Rule:</strong> After 5 time constants, the circuit reaches steady state (~99% complete)</li>
+                    <li><strong>Energy Conservation:</strong> Energy stored in inductors and capacitors cannot change instantaneously</li>
+                </ul>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Common Mistakes to Avoid</h3>
+                <div class="mistake-box">
+                    <p><strong>❌ Mistake 1:</strong> Assuming inductor current changes instantly</p>
+                    <p>✓ <strong>Correct:</strong> Current in an inductor is continuous; $i(0^-) = i(0^+)$</p>
+                </div>
+                <div class="mistake-box">
+                    <p><strong>❌ Mistake 2:</strong> Assuming capacitor voltage changes instantly</p>
+                    <p>✓ <strong>Correct:</strong> Voltage across a capacitor is continuous; $v(0^-) = v(0^+)$</p>
+                </div>
+                <div class="mistake-box">
+                    <p><strong>❌ Mistake 3:</strong> Forgetting to find initial and final values</p>
+                    <p>✓ <strong>Correct:</strong> Always determine $x(0^+)$ and $x(\infty)$ before solving</p>
+                </div>
+                <div class="mistake-box">
+                    <p><strong>❌ Mistake 4:</strong> Using wrong time constant formula</p>
+                    <p>✓ <strong>Correct:</strong> RL: $\tau = L/R$; RC: $\tau = RC$</p>
+                </div>
+                <div class="mistake-box">
+                    <p><strong>❌ Mistake 5:</strong> Confusing growth and decay equations</p>
+                    <p>✓ <strong>Correct:</strong> Growth: $(1-e^{-t/\tau})$; Decay: $e^{-t/\tau}$</p>
+                </div>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Viva Questions</h3>
+                <ul class="concept-list">
+                    <li>Q: What is the physical meaning of time constant?<br>A: Time for response to reach 63.2% of final value (or decay to 36.8%)</li>
+                    <li>Q: Why can't inductor current change instantaneously?<br>A: Because $v = L(di/dt)$, infinite current change would require infinite voltage</li>
+                    <li>Q: What is the universal transient equation?<br>A: $x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$</li>
+                    <li>Q: How long does it take to reach steady state?<br>A: Approximately 5 time constants (5τ)</li>
+                    <li>Q: Why is RC preferred over RL?<br>A: Inductors are bulky, expensive, and hard to fabricate in ICs</li>
+                </ul>
+            </div>
+
+            <div class="card glass-card">
+                <h3>Shortcut Tricks</h3>
+                <div class="trick-box">
+                    <p><strong>Trick 1:</strong> At t=τ, response is always 63.2% (growth) or 36.8% (decay)</p>
+                </div>
+                <div class="trick-box">
+                    <p><strong>Trick 2:</strong> At t=2τ, response is 86.5% (growth) or 13.5% (decay)</p>
+                </div>
+                <div class="trick-box">
+                    <p><strong>Trick 3:</strong> For quick estimation, use: $e^{-1} ≈ 0.368$, $e^{-2} ≈ 0.135$, $e^{-5} ≈ 0.007$</p>
+                </div>
+                <div class="trick-box">
+                    <p><strong>Trick 4:</strong> Always check initial and final values first before applying universal equation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Formula Sheet -->
+        <section id="formulas" class="content-section">
+            <div class="section-header">
+                <h2>Complete Formula Sheet</h2>
+                <p class="section-subtitle">All Essential Formulas at a Glance</p>
+            </div>
+
+            <div class="formulas-grid">
+                <div class="formula-card">
+                    <h4>Time Constants</h4>
+                    <div class="formula-box">
+                        <p class="formula">$\tau_{RL} = \frac{L}{R}$</p>
+                        <p class="formula">$\tau_{RC} = RC$</p>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <h4>Energy Storage</h4>
+                    <div class="formula-box">
+                        <p class="formula">$W_L = \frac{1}{2}LI^2$</p>
+                        <p class="formula">$W_C = \frac{1}{2}CV^2$</p>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <h4>Inductor Equations</h4>
+                    <div class="formula-box">
+                        <p class="formula">$v_L = L\frac{di}{dt}$</p>
+                        <p class="formula">$i(t) = I_0 e^{-t/\tau}$ (decay)</p>
+                        <p class="formula">$i(t) = I_0(1-e^{-t/\tau})$ (growth)</p>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <h4>Capacitor Equations</h4>
+                    <div class="formula-box">
+                        <p class="formula">$i_C = C\frac{dv}{dt}$</p>
+                        <p class="formula">$v(t) = V_0 e^{-t/\tau}$ (decay)</p>
+                        <p class="formula">$v(t) = V(1-e^{-t/\tau})$ (growth)</p>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <h4>Universal Equation</h4>
+                    <div class="formula-box">
+                        <p class="formula">$x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$</p>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <h4>Response at Key Times</h4>
+                    <div class="formula-box">
+                        <p class="formula">At $t = \tau$: 63.2% (growth) or 36.8% (decay)</p>
+                        <p class="formula">At $t = 2\tau$: 86.5% (growth) or 13.5% (decay)</p>
+                        <p class="formula">At $t = 5\tau$: ~99% (steady state)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Quick Revision -->
+        <section id="revision" class="content-section">
+            <div class="section-header">
+                <h2>Quick Revision Summary</h2>
+                <p class="section-subtitle">One-Page Summary of Key Points</p>
+            </div>
+
+            <div class="revision-cards">
+                <div class="revision-card">
+                    <h4>Transient Response</h4>
+                    <p>Temporary behavior after sudden circuit change; caused by energy storage elements that cannot change state instantaneously.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>Time Constant</h4>
+                    <p>$\tau = L/R$ (RL) or $\tau = RC$ (RC). Time for response to reach 63.2% of final value.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>RL Circuits</h4>
+                    <p>Current cannot change instantly. Growth: $i(t) = I_0(1-e^{-t/\tau})$. Decay: $i(t) = I_0 e^{-t/\tau}$.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>RC Circuits</h4>
+                    <p>Voltage cannot change instantly. Growth: $v(t) = V(1-e^{-t/\tau})$. Decay: $v(t) = V_0 e^{-t/\tau}$.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>Initial Conditions</h4>
+                    <p>Inductor at t=0⁺: open circuit. Capacitor at t=0⁺: short circuit.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>Final Conditions</h4>
+                    <p>Inductor at steady state: short circuit. Capacitor at steady state: open circuit.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>Universal Equation</h4>
+                    <p>$x(t) = x(\infty) + [x(0^+) - x(\infty)]e^{-t/\tau}$ for any first-order circuit.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>5τ Rule</h4>
+                    <p>After 5 time constants, circuit reaches steady state (~99% complete).</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>RC Preferred</h4>
+                    <p>RC circuits are preferred over RL because inductors are bulky, expensive, and hard to integrate.</p>
+                </div>
+
+                <div class="revision-card">
+                    <h4>Common Mistakes</h4>
+                    <p>Don't assume instant changes in inductor current or capacitor voltage. Always find initial and final values first.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>DC Transient Analysis</h4>
+                <p>Premium Engineering Notes Platform</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#formulas">Formulas</a></li>
+                    <li><a href="#examples">Examples</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Topics</h4>
+                <ul>
+                    <li><a href="#rl">RL Circuits</a></li>
+                    <li><a href="#rc-charging">RC Circuits</a></li>
+                    <li><a href="#exam-tips">Exam Tips</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <p>Comprehensive study material for electrical engineering students</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DC Transient Analysis. All rights reserved. | Premium Educational Platform</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
